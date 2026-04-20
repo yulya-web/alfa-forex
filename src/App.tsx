@@ -40,7 +40,6 @@ export default function App() {
   const heroRef = useFadeIn();
   const card1Ref = useFadeIn();
   const card2Ref = useFadeIn();
-  const riskRef = useFadeIn();
 
   const fadeStyle: React.CSSProperties = {
     opacity: 0,
@@ -58,14 +57,24 @@ export default function App() {
       flexDirection: "column",
     }}>
 
-      {/* ── Disclaimer bar ──────────────────────────────────────────────── */}
-      <div style={{ background: "#F5F5F5", borderBottom: "1px solid #E8E8E8", padding: "9px 24px" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ fontSize: 20, fontWeight: 400, color: "#1A1A1A", lineHeight: 1.6, margin: 0 }}>
-            Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
-            Возможности получения прибыли неразрывно связаны с риском получения убытков.
-            К клиентам не переходят право собственности и иные права на базовые активы.
-          </p>
+      {/* ── Risk bar ────────────────────────────────────────────────────── */}
+      <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "10px 24px" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+            <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
+            <path d="M11 9v4" stroke="#EF3124" strokeWidth="1.8" strokeLinecap="round"/>
+            <circle cx="11" cy="15.5" r="0.9" fill="#EF3124"/>
+          </svg>
+          <div>
+            <p style={{ fontWeight: 700, fontSize: 11, color: "#EF3124", margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 0.6 }}>
+              Предупреждение о рисках
+            </p>
+            <p style={{ fontSize: 13, fontWeight: 400, color: "#777", lineHeight: 1.7, margin: 0 }}>
+              Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
+              Возможности получения прибыли неразрывно связаны с риском получения убытков.
+              К клиентам не переходят право собственности и иные права на базовые активы.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -237,38 +246,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── Risk warning ──────────────────────────────────────────────── */}
-        <section style={{ padding: isMobile ? "0 24px 48px" : "0 24px 64px" }}>
-          <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-            <div ref={riskRef} style={{
-              background: "#F9F9F9",
-              border: "1px solid #E8E8E8",
-              borderLeft: "4px solid #EF3124",
-              borderRadius: "0 12px 12px 0",
-              padding: isMobile ? "20px" : "28px 32px",
-              display: "flex",
-              gap: 14,
-              alignItems: "flex-start",
-              ...fadeStyle, transitionDelay: "0.15s",
-            }}>
-              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
-                <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
-                <path d="M11 9v4" stroke="#EF3124" strokeWidth="1.8" strokeLinecap="round"/>
-                <circle cx="11" cy="15.5" r="0.9" fill="#EF3124"/>
-              </svg>
-              <div>
-                <p style={{ fontWeight: 700, fontSize: 12, color: "#EF3124", marginBottom: 6, textTransform: "uppercase", letterSpacing: 0.6 }}>
-                  Предупреждение о рисках
-                </p>
-                <p style={{ color: "#777", fontSize: 13, lineHeight: 1.8, margin: 0 }}>
-                  Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
-                  Возможности получения прибыли неразрывно связаны с риском получения убытков.
-                  К клиентам не переходят право собственности и иные права на базовые активы.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
       </main>
 
