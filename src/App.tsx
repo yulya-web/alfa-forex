@@ -57,6 +57,12 @@ export default function App() {
       flexDirection: "column",
     }}>
 
+      {/* ── Dev notice bar ──────────────────────────────────────────────── */}
+      <div style={{ background: "#1A1A1A", padding: "7px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#EF3124", display: "inline-block", animation: "blink 2s ease-in-out infinite", flexShrink: 0 }} />
+        <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 13, margin: 0 }}>Сайт находится в разработке</p>
+      </div>
+
       {/* ── Risk bar ────────────────────────────────────────────────────── */}
       <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "10px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -278,12 +284,7 @@ export default function App() {
             <p style={{ color: "rgba(255,255,255,0.3)", fontSize: 12, margin: 0 }}>
               © ЗАО «Альфа-Маркетс Капитал». Все права защищены.
             </p>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#EF3124", display: "inline-block", animation: "blink 2s ease-in-out infinite" }} />
-              <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, margin: 0 }}>
-                Сайт находится в разработке
-              </p>
-            </div>
+
           </div>
         </div>
       </footer>
