@@ -1,4 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+
+function useFadeIn() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
 
 function useIsMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < breakpoint);
@@ -15,6 +36,16 @@ const LOGO_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo-v2.png";
 export default function App() {
   const isMobile = useIsMobile();
   const [menuOpen, setMenuOpen] = useState(false);
+  const heroRef = useFadeIn();
+  const card1Ref = useFadeIn();
+  const card2Ref = useFadeIn();
+  const riskRef = useFadeIn();
+
+  const fadeStyle: React.CSSProperties = {
+    opacity: 0,
+    transform: "translateY(28px)",
+    transition: "opacity 0.6s ease, transform 0.6s ease",
+  };
 
   return (
     <div style={{
@@ -93,7 +124,7 @@ export default function App() {
         }}>
           <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
-          <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
+          <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
 
             <h1 style={{ fontSize: isMobile ? 28 : 46, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
               ЗАО «Альфа-Маркетс Капитал»
@@ -110,11 +141,12 @@ export default function App() {
             <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 20 }}>
 
               {/* Card 1 — Company status */}
-              <div style={{
+              <div ref={card1Ref} style={{
                 background: "#fff", border: "1px solid #E8E8E8", borderRadius: 16,
                 padding: isMobile ? "28px 24px" : "40px 36px",
                 borderTop: "4px solid #EF3124",
                 boxShadow: "0 2px 16px rgba(0,0,0,0.05)",
+                ...fadeStyle, transitionDelay: "0.1s",
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
                   <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#FEF0EF", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -143,11 +175,12 @@ export default function App() {
               </div>
 
               {/* Card 2 — Contacts */}
-              <div id="contacts" style={{
+              <div id="contacts" ref={card2Ref} style={{
                 background: "#fff", border: "1px solid #E8E8E8", borderRadius: 16,
                 padding: isMobile ? "28px 24px" : "40px 36px",
                 borderTop: "4px solid #1A1A1A",
                 boxShadow: "0 2px 16px rgba(0,0,0,0.05)",
+                ...fadeStyle, transitionDelay: "0.2s",
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
                   <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#F5F5F5", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
@@ -205,7 +238,7 @@ export default function App() {
         {/* ── Risk warning ──────────────────────────────────────────────── */}
         <section style={{ padding: isMobile ? "0 24px 48px" : "0 24px 64px" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-            <div style={{
+            <div ref={riskRef} style={{
               background: "#F9F9F9",
               border: "1px solid #E8E8E8",
               borderLeft: "4px solid #EF3124",
@@ -214,6 +247,7 @@ export default function App() {
               display: "flex",
               gap: 14,
               alignItems: "flex-start",
+              ...fadeStyle, transitionDelay: "0.15s",
             }}>
               <svg width="22" height="22" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
                 <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
