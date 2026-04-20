@@ -54,7 +54,7 @@ export default function App() {
           justifyContent: "space-between",
           height: 68,
         }}>
-          <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 44 : 56, objectFit: "contain" }} />
+
           {isMobile && (
             <button
               onClick={() => setMenuOpen((o) => !o)}
@@ -94,7 +94,7 @@ export default function App() {
           <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
           <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
-            <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 48 : 64, objectFit: "contain", marginBottom: 28, filter: "brightness(0) invert(1)" }} />
+
             <h1 style={{ fontSize: isMobile ? 28 : 46, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
               ЗАО «Альфа-Маркетс Капитал»
             </h1>
