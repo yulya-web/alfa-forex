@@ -60,7 +60,7 @@ export default function App() {
       {/* ── Disclaimer bar ──────────────────────────────────────────────── */}
       <div style={{ background: "#F5F5F5", borderBottom: "1px solid #E8E8E8", padding: "9px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ fontSize: 20, fontWeight: 700, color: "#1A1A1A", lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: 20, fontWeight: 400, color: "#1A1A1A", lineHeight: 1.6, margin: 0 }}>
             Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
             Возможности получения прибыли неразрывно связаны с риском получения убытков.
             К клиентам не переходят право собственности и иные права на базовые активы.
