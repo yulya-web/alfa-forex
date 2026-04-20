@@ -82,7 +82,7 @@ export default function App() {
       <div style={{ background: "#1A1A1A", overflow: "hidden", whiteSpace: "nowrap", borderBottom: "1px solid #333" }}>
         <div style={{ display: "inline-block", animation: "ticker 18s linear infinite", padding: "10px 0" }}>
           {[...Array(6)].map((_, i) => (
-            <span key={i} style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, marginRight: 80 }}>
+            <span key={i} style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, marginRight: 80, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400, letterSpacing: 0.2 }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#EF3124", display: "inline-block", marginRight: 10, verticalAlign: "middle", animation: "blink 2s ease-in-out infinite" }} />
               Сайт находится в разработке
             </span>
