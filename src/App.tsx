@@ -32,7 +32,6 @@ function useIsMobile(breakpoint = 768) {
 }
 
 const LOGO_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo-v2.png";
-const LOGO_V3_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo-v3.png";
 
 export default function App() {
   const isMobile = useIsMobile();
@@ -150,7 +149,12 @@ export default function App() {
                 ...fadeStyle, transitionDelay: "0.1s",
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 20 }}>
-                  <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: 36, objectFit: "contain", flexShrink: 0 }} />
+                  <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#FEF0EF", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="#EF3124" strokeWidth="2"/>
+                      <path d="M12 7v5.5l3.5 2" stroke="#EF3124" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
                   <h2 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#1A1A1A", margin: 0 }}>
                     ЗАО «Альфа-Маркетс Капитал»
                   </h2>
