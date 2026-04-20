@@ -29,7 +29,7 @@ export default function App() {
       {/* ── Disclaimer bar ──────────────────────────────────────────────── */}
       <div style={{ background: "#F5F5F5", borderBottom: "1px solid #E8E8E8", padding: "9px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-          <p style={{ fontSize: 33, color: "#888", lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: 20, fontWeight: 700, color: "#1A1A1A", lineHeight: 1.6, margin: 0 }}>
             Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
             Возможности получения прибыли неразрывно связаны с риском получения убытков.
             К клиентам не переходят право собственности и иные права на базовые активы.
@@ -54,7 +54,7 @@ export default function App() {
           justifyContent: "space-between",
           height: 68,
         }}>
-          <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 30 : 38, objectFit: "contain" }} />
+          <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 44 : 56, objectFit: "contain" }} />
           {isMobile && (
             <button
               onClick={() => setMenuOpen((o) => !o)}
@@ -94,7 +94,7 @@ export default function App() {
           <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
           <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1 }}>
-            <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 28, filter: "brightness(0) invert(1)" }} />
+            <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: isMobile ? 48 : 64, objectFit: "contain", marginBottom: 28, filter: "brightness(0) invert(1)" }} />
             <h1 style={{ fontSize: isMobile ? 28 : 46, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
               ЗАО «Альфа-Маркетс Капитал»
             </h1>
@@ -247,7 +247,7 @@ export default function App() {
             gap: 16,
             marginBottom: 24,
           }}>
-            <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: 28, objectFit: "contain", filter: "brightness(0) invert(1)" }} />
+            <img src={LOGO_URL} alt="Альфа Форекс" style={{ height: 40, objectFit: "contain", filter: "brightness(0) invert(1)" }} />
             <p style={{ color: "rgba(255,255,255,0.4)", fontSize: 13, margin: 0 }}>
               220030, Беларусь, г. Минск, ул. Мясникова д. 27, пом. 34
             </p>
