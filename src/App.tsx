@@ -10,7 +10,7 @@ function useIsMobile(breakpoint = 768) {
   return isMobile;
 }
 
-const LOGO_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo.png";
+const LOGO_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo-v2.png";
 
 export default function App() {
   const isMobile = useIsMobile();
