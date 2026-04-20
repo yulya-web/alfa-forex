@@ -57,12 +57,6 @@ export default function App() {
       flexDirection: "column",
     }}>
 
-      {/* ── Dev notice bar ──────────────────────────────────────────────── */}
-      <div style={{ background: "#1A1A1A", padding: "7px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#EF3124", display: "inline-block", animation: "blink 2s ease-in-out infinite", flexShrink: 0 }} />
-        <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 13, margin: 0 }}>Сайт находится в разработке</p>
-      </div>
-
       {/* ── Risk bar ────────────────────────────────────────────────────── */}
       <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "10px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
@@ -81,6 +75,18 @@ export default function App() {
               К клиентам не переходят право собственности и иные права на базовые активы.
             </p>
           </div>
+        </div>
+      </div>
+
+      {/* ── Ticker ──────────────────────────────────────────────────────── */}
+      <div style={{ background: "#1A1A1A", overflow: "hidden", whiteSpace: "nowrap", borderBottom: "1px solid #333" }}>
+        <div style={{ display: "inline-block", animation: "ticker 18s linear infinite", padding: "10px 0" }}>
+          {[...Array(6)].map((_, i) => (
+            <span key={i} style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, marginRight: 80 }}>
+              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#EF3124", display: "inline-block", marginRight: 10, verticalAlign: "middle", animation: "blink 2s ease-in-out infinite" }} />
+              Сайт находится в разработке
+            </span>
+          ))}
         </div>
       </div>
 
@@ -291,6 +297,7 @@ export default function App() {
 
       <style>{`
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         *, *::before, *::after { box-sizing: border-box; }
         body { margin: 0; }
       `}</style>
