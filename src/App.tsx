@@ -57,28 +57,6 @@ export default function App() {
       flexDirection: "column",
     }}>
 
-      {/* ── Risk bar ────────────────────────────────────────────────────── */}
-      <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "6px 24px" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
-          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
-            <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
-            <path d="M11 9v4" stroke="#EF3124" strokeWidth="1.8" strokeLinecap="round"/>
-            <circle cx="11" cy="15.5" r="0.9" fill="#EF3124"/>
-          </svg>
-          <div>
-            <p style={{ fontWeight: 700, fontSize: 11, color: "#EF3124", margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 0.6 }}>
-              Предупреждение о рисках
-            </p>
-            <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 400, color: "#777", lineHeight: 1.7, margin: 0 }}>
-              Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
-              Возможности получения прибыли неразрывно связаны с риском получения убытков.
-              К клиентам не переходят право собственности и иные права на базовые активы.
-            </p>
-          </div>
-        </div>
-      </div>
-
-
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <header style={{
         background: "#fff",
@@ -128,34 +106,58 @@ export default function App() {
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section style={{
-          background: "#EF3124",
-          padding: isMobile ? "14px 24px 44px" : "20px 24px 64px",
+          background: "linear-gradient(to bottom, #fff 0%, #fde8e7 18%, #EF3124 42%)",
+          padding: 0,
           position: "relative",
           overflow: "hidden",
         }}>
-          <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
-          <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
-          {/* Ticker inside hero */}
-          <div style={{ overflow: "hidden", whiteSpace: "nowrap", position: "relative", zIndex: 2, borderBottom: "1px solid rgba(255,255,255,0.15)", paddingBottom: isMobile ? 16 : 24, marginBottom: isMobile ? 28 : 40 }}>
-            <div style={{ display: "inline-block", animation: "ticker 18s linear infinite" }}>
-              {[...Array(8)].map((_, i) => (
-                <span key={i} style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 13 : 15, marginRight: 64, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400 }}>
-                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", marginRight: 10, verticalAlign: "middle", opacity: 0.9, animation: "blink 2s ease-in-out infinite" }} />
-                  Сайт находится в разработке
-                </span>
-              ))}
+          {/* Risk block — светлая часть */}
+          <div style={{ padding: "6px 24px", borderLeft: "4px solid #EF3124", position: "relative", zIndex: 2 }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+                <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
+                <path d="M11 9v4" stroke="#EF3124" strokeWidth="1.8" strokeLinecap="round"/>
+                <circle cx="11" cy="15.5" r="0.9" fill="#EF3124"/>
+              </svg>
+              <div>
+                <p style={{ fontWeight: 700, fontSize: 11, color: "#EF3124", margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 0.6 }}>
+                  Предупреждение о рисках
+                </p>
+                <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 400, color: "#555", lineHeight: 1.7, margin: 0 }}>
+                  Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
+                  Возможности получения прибыли неразрывно связаны с риском получения убытков.
+                  К клиентам не переходят право собственности и иные права на базовые активы.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
+          {/* Hero content — красная часть */}
+          <div style={{ padding: isMobile ? "24px 24px 44px" : "32px 24px 64px", position: "relative" }}>
+            <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
 
-            <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 20, filter: "brightness(0) invert(1)" }} />
-            <h1 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
-              ЗАО «Альфа-Маркетс Капитал»
-            </h1>
-            <p style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 15 : 18, lineHeight: 1.7, maxWidth: 520 }}>
-              Профессиональный участник финансового рынка Республики Беларусь
-            </p>
+            {/* Ticker */}
+            <div style={{ overflow: "hidden", whiteSpace: "nowrap", position: "relative", zIndex: 2, borderBottom: "1px solid rgba(255,255,255,0.15)", paddingBottom: isMobile ? 16 : 24, marginBottom: isMobile ? 28 : 40 }}>
+              <div style={{ display: "inline-block", animation: "ticker 18s linear infinite" }}>
+                {[...Array(8)].map((_, i) => (
+                  <span key={i} style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 13 : 15, marginRight: 64, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400 }}>
+                    <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", marginRight: 10, verticalAlign: "middle", opacity: 0.9, animation: "blink 2s ease-in-out infinite" }} />
+                    Сайт находится в разработке
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
+              <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 20, filter: "brightness(0) invert(1)" }} />
+              <h1 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
+                ЗАО «Альфа-Маркетс Капитал»
+              </h1>
+              <p style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 15 : 18, lineHeight: 1.7, maxWidth: 520 }}>
+                Профессиональный участник финансового рынка Республики Беларусь
+              </p>
+            </div>
           </div>
         </section>
 
