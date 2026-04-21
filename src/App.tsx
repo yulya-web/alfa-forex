@@ -36,7 +36,6 @@ const LOGO_V3_URL = "https://buzenovna.adaptive.ai/cdn/alfa-forex-logo-v3.png";
 
 export default function App() {
   const isMobile = useIsMobile();
-  const [menuOpen, setMenuOpen] = useState(false);
   const heroRef = useFadeIn();
   const card1Ref = useFadeIn();
   const card2Ref = useFadeIn();
@@ -57,73 +56,31 @@ export default function App() {
       flexDirection: "column",
     }}>
 
-      {/* ── Header ──────────────────────────────────────────────────────── */}
-      <header style={{
-        background: "#fff",
-        borderBottom: "1px solid #E8E8E8",
-        padding: "0 24px",
-        position: "sticky",
-        top: 0,
-        zIndex: 100,
-      }}>
-        <div style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          height: 68,
-        }}>
-
-          {isMobile && (
-            <button
-              onClick={() => setMenuOpen((o) => !o)}
-              style={{ background: "none", border: "none", cursor: "pointer", padding: 6, display: "flex", flexDirection: "column", gap: 5 }}
-              aria-label="Меню"
-            >
-              <span style={{ display: "block", width: 22, height: 2, background: "#1A1A1A", borderRadius: 1 }} />
-              <span style={{ display: "block", width: 22, height: 2, background: "#1A1A1A", borderRadius: 1 }} />
-              <span style={{ display: "block", width: 22, height: 2, background: "#1A1A1A", borderRadius: 1 }} />
-            </button>
-          )}
-        </div>
-        {isMobile && menuOpen && (
-          <div style={{ borderTop: "1px solid #E8E8E8", padding: "12px 0 16px" }}>
-            <a href="#about" onClick={() => setMenuOpen(false)}
-              style={{ display: "block", padding: "10px 0", color: "#1A1A1A", textDecoration: "none", fontSize: 16 }}>
-              О компании
-            </a>
-            <a href="#contacts" onClick={() => setMenuOpen(false)}
-              style={{ display: "block", padding: "10px 0", color: "#1A1A1A", textDecoration: "none", fontSize: 16 }}>
-              Контакты
-            </a>
-          </div>
-        )}
-      </header>
-
       {/* ── Main ────────────────────────────────────────────────────────── */}
       <main style={{ flex: 1 }}>
 
-        {/* ── Hero ──────────────────────────────────────────────────────── */}
-        <section style={{
-          background: "linear-gradient(to bottom, #fff 0%, #fde8e7 18%, #EF3124 42%)",
+        {/* ── Hero / Header ─────────────────────────────────────────────── */}
+        <header style={{
+          background: "#EF3124",
           padding: 0,
-          position: "relative",
+          position: "sticky",
+          top: 0,
+          zIndex: 100,
           overflow: "hidden",
         }}>
-          {/* Risk block — светлая часть */}
-          <div style={{ padding: "6px 24px", borderLeft: "4px solid #EF3124", position: "relative", zIndex: 2 }}>
+          {/* Risk block */}
+          <div style={{ padding: "6px 24px", borderLeft: "4px solid rgba(255,255,255,0.4)", position: "relative", zIndex: 2 }}>
             <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
               <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
-                <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
-                <path d="M11 9v4" stroke="#EF3124" strokeWidth="1.8" strokeLinecap="round"/>
-                <circle cx="11" cy="15.5" r="0.9" fill="#EF3124"/>
+                <path d="M11 2L2 19h18L11 2z" stroke="rgba(255,255,255,0.9)" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
+                <path d="M11 9v4" stroke="rgba(255,255,255,0.9)" strokeWidth="1.8" strokeLinecap="round"/>
+                <circle cx="11" cy="15.5" r="0.9" fill="rgba(255,255,255,0.9)"/>
               </svg>
               <div>
-                <p style={{ fontWeight: 700, fontSize: 11, color: "#EF3124", margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 0.6 }}>
+                <p style={{ fontWeight: 700, fontSize: 11, color: "rgba(255,255,255,0.7)", margin: "0 0 3px", textTransform: "uppercase", letterSpacing: 0.6 }}>
                   Предупреждение о рисках
                 </p>
-                <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 400, color: "#555", lineHeight: 1.7, margin: 0 }}>
+                <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 400, color: "rgba(255,255,255,0.85)", lineHeight: 1.7, margin: 0 }}>
                   Совершение операций с беспоставочными внебиржевыми финансовыми инструментами имеет рискованный характер.
                   Возможности получения прибыли неразрывно связаны с риском получения убытков.
                   К клиентам не переходят право собственности и иные права на базовые активы.
@@ -132,23 +89,26 @@ export default function App() {
             </div>
           </div>
 
-          {/* Hero content — красная часть */}
-          <div style={{ padding: isMobile ? "24px 24px 44px" : "32px 24px 64px", position: "relative" }}>
-            <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
-            <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+        </header>
 
-            {/* Ticker */}
-            <div style={{ overflow: "hidden", whiteSpace: "nowrap", position: "relative", zIndex: 2, borderBottom: "1px solid rgba(255,255,255,0.15)", paddingBottom: isMobile ? 16 : 24, marginBottom: isMobile ? 28 : 40 }}>
-              <div style={{ display: "inline-block", animation: "ticker 18s linear infinite" }}>
-                {[...Array(8)].map((_, i) => (
-                  <span key={i} style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 13 : 15, marginRight: 64, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400 }}>
-                    <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", marginRight: 10, verticalAlign: "middle", opacity: 0.9, animation: "blink 2s ease-in-out infinite" }} />
-                    Сайт находится в разработке
-                  </span>
-                ))}
-              </div>
+        {/* ── Hero ──────────────────────────────────────────────────────── */}
+        <section style={{ background: "#EF3124", padding: 0, position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+
+          {/* Ticker */}
+          <div style={{ overflow: "hidden", whiteSpace: "nowrap", position: "relative", zIndex: 2, borderBottom: "1px solid rgba(255,255,255,0.15)", padding: isMobile ? "10px 0" : "12px 0" }}>
+            <div style={{ display: "inline-block", animation: "ticker 18s linear infinite" }}>
+              {[...Array(8)].map((_, i) => (
+                <span key={i} style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 13 : 15, marginRight: 64, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400 }}>
+                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", marginRight: 10, verticalAlign: "middle", opacity: 0.9, animation: "blink 2s ease-in-out infinite" }} />
+                  Сайт находится в разработке
+                </span>
+              ))}
             </div>
+          </div>
 
+          <div style={{ padding: isMobile ? "28px 24px 44px" : "40px 24px 64px" }}>
             <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
               <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 20, filter: "brightness(0) invert(1)" }} />
               <h1 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
