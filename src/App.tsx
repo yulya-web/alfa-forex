@@ -93,8 +93,17 @@ export default function App() {
 
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section style={{ background: "#EF3124", padding: 0, position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
-          <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+          {/* Фоновое изображение справа */}
+          {!isMobile && (
+            <div style={{
+              position: "absolute", right: 0, top: 0, bottom: 0, width: "45%",
+              backgroundImage: "url(https://buzenovna.adaptive.ai/cdn/alfa-forex-hero-bg.png)",
+              backgroundSize: "cover", backgroundPosition: "center left",
+              maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.85) 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.85) 100%)",
+              pointerEvents: "none",
+            }} />
+          )}
 
           <div style={{ padding: isMobile ? "28px 24px 44px" : "40px 24px 64px" }}>
             <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
