@@ -129,7 +129,7 @@ export default function App() {
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section style={{
           background: "#EF3124",
-          padding: isMobile ? "28px 24px 44px" : "40px 24px 64px",
+          padding: isMobile ? "14px 24px 44px" : "20px 24px 64px",
           position: "relative",
           overflow: "hidden",
         }}>
