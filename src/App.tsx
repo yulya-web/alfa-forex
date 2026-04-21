@@ -108,7 +108,7 @@ export default function App() {
           <div style={{ padding: isMobile ? "28px 24px 44px" : "40px 24px 64px" }}>
             <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
               <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 20, filter: "brightness(0) invert(1)" }} />
-              <h1 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
+              <h1 style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
                 ЗАО «Альфа-Маркетс Капитал»
               </h1>
               <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, lineHeight: 1.7, maxWidth: 520 }}>
