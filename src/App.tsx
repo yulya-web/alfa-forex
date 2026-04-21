@@ -111,7 +111,7 @@ export default function App() {
               <h1 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#fff", lineHeight: 1.2, marginBottom: 16, maxWidth: 600 }}>
                 ЗАО «Альфа-Маркетс Капитал»
               </h1>
-              <p style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 15 : 18, lineHeight: 1.7, maxWidth: 520 }}>
+              <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 15, lineHeight: 1.7, maxWidth: 520 }}>
                 Профессиональный участник финансового рынка Республики Беларусь
               </p>
             </div>
