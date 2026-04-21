@@ -150,7 +150,7 @@ export default function App() {
                       <path d="M12 7v5.5l3.5 2" stroke="#EF3124" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </div>
-                  <h2 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#1A1A1A", margin: 0 }}>
+                  <h2 style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: "#1A1A1A", margin: 0 }}>
                     ЗАО «Альфа-Маркетс Капитал»
                   </h2>
                 </div>
