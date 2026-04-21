@@ -78,17 +78,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── Ticker ──────────────────────────────────────────────────────── */}
-      <div style={{ background: "#1A1A1A", overflow: "hidden", whiteSpace: "nowrap", borderBottom: "1px solid #333" }}>
-        <div style={{ display: "inline-block", animation: "ticker 18s linear infinite", padding: "10px 0" }}>
-          {[...Array(6)].map((_, i) => (
-            <span key={i} style={{ color: "rgba(255,255,255,0.75)", fontSize: 14, marginRight: 80, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400, letterSpacing: 0.2 }}>
-              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#EF3124", display: "inline-block", marginRight: 10, verticalAlign: "middle", animation: "blink 2s ease-in-out infinite" }} />
-              Сайт находится в разработке
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* ── Header ──────────────────────────────────────────────────────── */}
       <header style={{
@@ -146,6 +135,18 @@ export default function App() {
         }}>
           <div style={{ position: "absolute", right: isMobile ? -80 : -40, top: -60, width: 340, height: 340, borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
           <div style={{ position: "absolute", right: isMobile ? 20 : 120, bottom: -100, width: 220, height: 220, borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+          {/* Ticker inside hero */}
+          <div style={{ overflow: "hidden", whiteSpace: "nowrap", position: "relative", zIndex: 2, borderBottom: "1px solid rgba(255,255,255,0.15)", paddingBottom: isMobile ? 16 : 24, marginBottom: isMobile ? 28 : 40 }}>
+            <div style={{ display: "inline-block", animation: "ticker 18s linear infinite" }}>
+              {[...Array(8)].map((_, i) => (
+                <span key={i} style={{ color: "rgba(255,255,255,0.85)", fontSize: isMobile ? 13 : 15, marginRight: 64, fontFamily: "Inter, 'Segoe UI', Arial, sans-serif", fontWeight: 400 }}>
+                  <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#fff", display: "inline-block", marginRight: 10, verticalAlign: "middle", opacity: 0.9, animation: "blink 2s ease-in-out infinite" }} />
+                  Сайт находится в разработке
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div ref={heroRef} style={{ maxWidth: 1200, margin: "0 auto", position: "relative", zIndex: 1, ...fadeStyle }}>
 
             <img src={LOGO_V3_URL} alt="Альфа Форекс" style={{ height: isMobile ? 32 : 44, objectFit: "contain", marginBottom: 20, filter: "brightness(0) invert(1)" }} />
