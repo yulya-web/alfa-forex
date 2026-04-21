@@ -184,7 +184,7 @@ export default function App() {
                       <path d="M3 8l9 6 9-6" stroke="#1A1A1A" strokeWidth="2" strokeLinecap="round"/>
                     </svg>
                   </div>
-                  <h2 style={{ fontSize: isMobile ? 17 : 20, fontWeight: 700, color: "#1A1A1A", margin: 0 }}>
+                  <h2 style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: "#1A1A1A", margin: 0 }}>
                     Контактная информация
                   </h2>
                 </div>
