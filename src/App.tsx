@@ -69,8 +69,8 @@ export default function App() {
           overflow: "hidden",
         }}>
           {/* Risk block */}
-          <div style={{ padding: "10px 24px", position: "relative", zIndex: 2 }}>
-            <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start", background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.35)", borderRadius: 10, padding: "12px 16px" }}>
+          <div style={{ padding: "14px 24px", position: "relative", zIndex: 2, background: "linear-gradient(to bottom, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 100%)", borderBottom: "1px solid rgba(255,255,255,0.2)" }}>
+            <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
               <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
                 <path d="M11 2L2 19h18L11 2z" stroke="rgba(255,255,255,0.9)" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
                 <path d="M11 9v4" stroke="rgba(255,255,255,0.9)" strokeWidth="1.8" strokeLinecap="round"/>
