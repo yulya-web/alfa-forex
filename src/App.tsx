@@ -58,7 +58,7 @@ export default function App() {
     }}>
 
       {/* ── Risk bar ────────────────────────────────────────────────────── */}
-      <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "10px 24px" }}>
+      <div style={{ background: "#F9F9F9", borderBottom: "1px solid #E8E8E8", borderLeft: "4px solid #EF3124", padding: "6px 24px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", gap: 12, alignItems: "flex-start" }}>
           <svg width="20" height="20" viewBox="0 0 22 22" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
             <path d="M11 2L2 19h18L11 2z" stroke="#EF3124" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
@@ -129,7 +129,7 @@ export default function App() {
         {/* ── Hero ──────────────────────────────────────────────────────── */}
         <section style={{
           background: "#EF3124",
-          padding: isMobile ? "48px 24px 44px" : "72px 24px 64px",
+          padding: isMobile ? "28px 24px 44px" : "40px 24px 64px",
           position: "relative",
           overflow: "hidden",
         }}>
